@@ -16,6 +16,8 @@ namespace BlazorAuth {
             SetDashboardStorage(dashboardStorage);
             SetDBSchemaProvider(dbSchemaProvider);
 
+            // Restricts unauthorized users and guests: they cannot create, edit, or save dashboards on the server.
+            // The handler reads the user name on each call, as do the custom storages and providers: the authentication state can change while the circuit is active.
             VerifyClientTrustLevel += (s, e) => {
                 var userName = dashboardUserProvider.GetUserName();
 

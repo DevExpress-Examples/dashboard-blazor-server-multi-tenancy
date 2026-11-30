@@ -24,6 +24,8 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
 builder.Services.AddDevExpressControls();
 builder.Services.AddRazorPages();
 
+// Register dashboard storages and providers as scoped services.
+// In the Blazor circuit, each user connection gets its own instances.
 builder.Services.AddScoped<IDataSourceWizardConnectionStringsProvider, CustomConnectionStringProvider>();
 builder.Services.AddScoped<IDataSourceStorage, CustomDataSourceStorage>();
 builder.Services.AddScoped<IEditableDashboardStorage, CustomDashboardStorage>();

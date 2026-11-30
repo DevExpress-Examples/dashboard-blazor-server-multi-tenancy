@@ -6,6 +6,7 @@ namespace BlazorAuth {
         string? GetUserName();
     }
 
+    // Obtains the current user name from the AuthenticationStateProvider.
     public class DashboardUserProvider : IDashboardUserProvider {
         readonly AuthenticationStateProvider authProvider;
 
@@ -13,6 +14,8 @@ namespace BlazorAuth {
             this.authProvider = provider;
         }
 
+        // Dashboard storage and provider methods are synchronous.
+        // This method reads the authentication state only if it is already available and does not block the circuit.
         public string? GetUserName() {
             var stateTask = authProvider.GetAuthenticationStateAsync();
             if(!stateTask.IsCompletedSuccessfully)
@@ -27,6 +30,7 @@ namespace BlazorAuth {
             return ReadName(state);
         }
 
+        // Identity user names are email addresses: "admin@gmail.com" -> "admin".
         static string? ReadName(AuthenticationState state) {
             var identity = state.User.Identity;
             return identity?.IsAuthenticated == true ? identity.Name?.Split('@')[0] : null;
