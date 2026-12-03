@@ -10,7 +10,7 @@ namespace BlazorAuth {
         public CustomDashboardStorage(IWebHostEnvironment hostingEnvironment, IDashboardUserProvider dashboardUserProvider) {
             this.dashboardUserProvider = dashboardUserProvider;
             this.DashboardStorageFolder = hostingEnvironment.ContentRootFileProvider.GetFileInfo("App_Data/Dashboards").PhysicalPath!
-                ?? throw new InvalidOperationException("Dashboard storage dashboardPath is not available.");
+                ?? throw new InvalidOperationException("The dashboard storage folder is not available.");
         }
 
         public IEnumerable<DashboardInfo> GetAvailableDashboardsInfo() {
@@ -67,9 +67,11 @@ namespace BlazorAuth {
             File.WriteAllText(dashboardPath, dashboard.ToString());
         }
 
+        // Dashboard IDs and names come from the client.
+        // Verifies that the resulting path is inside the dashboard storage folder.
         void ValidateDashboardPath(string dashboardPath) {
             if(!SafePath.IsRooted(DashboardStorageFolder, dashboardPath))
-                throw new InvalidOperationException("Invalid dashboard folder dashboardPath");
+                throw new InvalidOperationException("The dashboard path is outside the dashboard storage folder.");
         }
     }
 }
