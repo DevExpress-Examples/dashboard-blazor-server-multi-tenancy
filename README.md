@@ -8,7 +8,7 @@
 
 This example configures the Dashboard component to work in a multi-user environment.
 
-The Dashboard component [processes requests in the Blazor circuit](https://docs.devexpress.com/Dashboard/406269/web-dashboard/integrate-dashboard-component/dashboard-component-for-blazor/process-requests-in-blazor-circuit) (the SignalR connection between the browser and the server). The example uses ASP.NET Core Identity for authentication and Blazor `AuthenticationStateProvider` to determine the current user. Custom storages and providers rely on the user name to return user-specific dashboards, data sources, connection strings, and database schema.
+The Dashboard component [processes requests in the Blazor circuit](https://docs.devexpress.com/Dashboard/406269/web-dashboard/integrate-dashboard-component/dashboard-component-for-blazor/process-requests-in-blazor-circuit) (the SignalR connection between the browser and the server). The example uses ASP.NET Core Identity for authentication and Blazor [`AuthenticationStateProvider`](https://learn.microsoft.com/en-us/aspnet/core/blazor/security/authentication-state) to determine the current user. Custom storages and providers rely on the user name to return user-specific dashboards, data sources, connection strings, and database schema.
 
 ![Blazor BI Dashboard](web-dashboard-blazor-auth.png)
 
@@ -16,13 +16,13 @@ The Dashboard component [processes requests in the Blazor circuit](https://docs.
 
 This example is based on the **Blazor Server App** Visual Studio template with the *Authentication Type = 'Individual Accounts'* option (refer to [Secure ASP.NET Core server-side Blazor apps](https://learn.microsoft.com/en-us/aspnet/core/blazor/security/server/)). The example uses the [ASP.NET Core Identity mechanism](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity) for authentication. Follow the steps below to initialize the Identity database and register required user accounts:
 
-1) Run the following Package Manager console command to apply the `00000000000000_CreateIdentitySchema` migration to the database (specified in the [appsettings.json](./CS/BlazorAuth/appsettings.json) file):
+1) Run the following Package Manager Console command to apply the `00000000000000_CreateIdentitySchema` migration to the SQL Server LocalDB database (specified in the [appsettings.json](./CS/BlazorAuth/appsettings.json) file):
 
    ```
    PM> Update-Database
    ```
 
-2) In this example, the following user accounts were authorized:
+2) Run the application and register the following accounts (the **Register** link). After you register an account, click **Click here to confirm your account**:
 
    ```
    Email: admin@gmail.com
@@ -35,13 +35,13 @@ This example is based on the **Blazor Server App** Visual Studio template with t
    Password: 1*234aD
    ```
 
-If current accounts do not exist, visit the **Register** page (`Identity/Account/Register`) to create these user accounts.
+   The part of the email before `@` determines user rights (see the table below).
 
 ## Example Overview
 
-In the [Program.cs](./CS/BlazorAuth/Program.cs) file, the application builder calls the [AddDevExpressBlazorDashboard](https://docs.devexpress.com/Dashboard/DevExpress.DashboardBlazor.StartupExtensions.AddDevExpressBlazorDashboard(Microsoft.Extensions.DependencyInjection.IServiceCollection)) method to allow the Dashboard component process requests in the Blazor circuit. In this file, you can also also find custom storage and provider registration (as scoped services).
+In the [Program.cs](./CS/BlazorAuth/Program.cs) file, the application builder calls the [AddDevExpressBlazorDashboard](https://docs.devexpress.com/Dashboard/DevExpress.DashboardBlazor.StartupExtensions.AddDevExpressBlazorDashboard(Microsoft.Extensions.DependencyInjection.IServiceCollection)) method to allow the Dashboard component to process requests in the Blazor circuit. In this file, you can also find custom storage and provider registration (as scoped services).
 
-The [DashboardUserProvider](./CS/BlazorAuth/Code/DashboardUserProvider.cs) service obtains the current user name from the `AuthenticationStateProvider`. The [MultiTenantDashboardConfigurator](./CS/BlazorAuth/Code/MultiTenantDashboardConfigurator.cs) class and each custom storage and provider obtain the user name from this service.
+The [DashboardUserProvider](./CS/BlazorAuth/Code/DashboardUserProvider.cs) service obtains the current user name from the `AuthenticationStateProvider` ([RevalidatingIdentityAuthenticationStateProvider.cs](./CS/BlazorAuth/Areas/Identity/RevalidatingIdentityAuthenticationStateProvider.cs)). The [MultiTenantDashboardConfigurator](./CS/BlazorAuth/Code/MultiTenantDashboardConfigurator.cs) class and each custom storage and provider obtain the user name from this service.
 
 In [Dashboard.razor](./CS/BlazorAuth/Pages/Dashboard.razor), the `OnInitializedAsync` method specifies the working mode based on the user name.
 
@@ -54,9 +54,7 @@ When the application starts, you see the [Index](./CS/BlazorAuth/Pages/Index.raz
 | Guest | dashboard1_guest | - | - | - | ViewerOnly | - |
 | Unauthorized | - | - | - | - | ViewerOnly | - |
 
-
 ## Implementation Details
-
 
 ### Dashboards
 
