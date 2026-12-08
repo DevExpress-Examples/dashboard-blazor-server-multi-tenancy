@@ -45,7 +45,7 @@ The [DashboardUserProvider](./CS/BlazorAuth/Code/DashboardUserProvider.cs) servi
 
 In [Dashboard.razor](./CS/BlazorAuth/Pages/Dashboard.razor), the `OnInitializedAsync` method specifies the working mode based on the user name.
 
-When the application starts, you see the [Index](./CS/BlazorAuth/Pages/Index.razor) page where you can select a user (the **Log in** link). The table below lists user IDs and their associated rights used within this example:
+When the application starts, it displays the [Index](./CS/BlazorAuth/Pages/Index.razor) page where you can select a user (the **Log in** link). The table below lists user IDs and their associated rights used in this example:
 
 | Role  | Dashboard Storage | DataSource Storage | ConnectionString Provider | DBSchema Provider | Working Mode | Create/Edit |
 | --- | --- | --- | --- | --- | --- | --- |
